@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в аккаунт</title>
+</head>
+<body>
+
+  <header>
+    <p>MyApp</p>
+  </header>
+
+  <main>
+    <h1>Вход в аккаунт</h1>
+
+    <div role="group" aria-label="Вход через соцсети">
+      <button type="button">Войти через Google</button>
+      <button type="button">Войти через Telegram</button>
+    </div>
+
+    <form id="login-form" novalidate>
+
+      <div>
+        <label for="email">Электронная почта</label>
+        <input type="email" id="email" name="email"
+               autocomplete="username" required
+               aria-describedby="email-error">
+        <p id="email-error" role="alert"></p>
+      </div>
+
+      <div>
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password"
+               autocomplete="current-password" minlength="8" required
+               aria-describedby="password-error">
+        <p id="password-error" role="alert"></p>
+      </div>
+
+      <div>
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember">Сохранять сессию</label>
+      </div>
+
+      <p id="form-message" role="status" aria-live="polite"></p>
+
+      <button type="submit">Войти</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 MyApp. Учебный проект.</p>
+  </footer>
+
+</body>
+</html>
