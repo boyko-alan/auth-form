@@ -255,6 +255,15 @@ input[type="password"] {
   }
 }
 
+/* ===== Сообщение формы ===== */
+.form-message.is-error {
+  color: var(--color-error);
+}
+
+.form-message.is-success {
+  color: #16a34a;
+}
+
 /* ===== Для тех, кто отключил анимации в системе ===== */
 @media (prefers-reduced-motion: reduce) {
   *,
