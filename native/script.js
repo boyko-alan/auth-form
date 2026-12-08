@@ -1,9 +1,9 @@
-// ===== Данные для проверки (захардкожены по заданию) =====
+// Данные для проверки
 const CORRECT_LOGIN = 'user@example.com';
 const CORRECT_PASSWORD = 'password123';
 const STORAGE_KEY = 'savedLogin';
 
-// ===== Элементы страницы =====
+// Элементы страницы
 const card = document.querySelector('.login-card');
 const form = document.getElementById('login-form');
 const emailInput = document.getElementById('email');
@@ -15,7 +15,7 @@ const formMessage = document.getElementById('form-message');
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// ===== Валидация (именованные функции) =====
+// Валидация
 function validateEmail(value) {
   if (value === '') return 'Введите почту';
   if (!EMAIL_PATTERN.test(value)) return 'Введите корректный адрес почты';
@@ -28,7 +28,7 @@ function validatePassword(value) {
   return '';
 }
 
-// ===== Вспомогательные функции (стрелочные) =====
+// Вспомогательные функции
 const showFieldError = (input, errorElement, message) => {
   errorElement.textContent = message;
   input.classList.toggle('invalid', message !== '');
@@ -43,14 +43,14 @@ const setMessage = (text, type) => {
 
 const shake = (element) => {
   element.classList.remove('shake');
-  void element.offsetWidth; // даём браузеру «увидеть» удаление класса, чтобы анимация сработала снова
+  void element.offsetWidth;
   element.classList.add('shake');
 };
 
-// ===== Хранение данных =====
-// Пароль не сохраняем никогда. Сохраняем только логин:
-// если стоит галочка «Сохранять сессию», то в localStorage (переживает закрытие браузера),
-// иначе в sessionStorage (живёт до закрытия вкладки).
+// Хранение данных
+// Пароль не сохраняется никогда. Сохраняется только логин
+// Если стоит галочка «Сохранять сессию», то сохранение в localStorage,
+// иначе в sessionStorage
 function saveLogin(login, remember) {
   localStorage.removeItem(STORAGE_KEY);
   sessionStorage.removeItem(STORAGE_KEY);
@@ -62,7 +62,7 @@ function loadLogin() {
   return localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
 }
 
-// ===== Обработчики событий =====
+// Обработчики событий
 emailInput.addEventListener('blur', () => {
   showFieldError(emailInput, emailError, validateEmail(emailInput.value.trim()));
 });
@@ -104,13 +104,56 @@ form.addEventListener('submit', (event) => {
   // 3. Всё верно
   saveLogin(email, rememberInput.checked);
   setMessage(`Вход выполнен. Добро пожаловать, ${email}!`, 'success');
+  if (!reduceMotion) launchConfetti();
   passwordInput.value = '';
 });
 
-// ===== При загрузке страницы: показываем сохранённые данные =====
+// При загрузке страницы: показываем сохраненные данные
 const savedLogin = loadLogin();
 if (savedLogin) {
   emailInput.value = savedLogin;
   rememberInput.checked = localStorage.getItem(STORAGE_KEY) !== null;
   setMessage(`С возвращением, ${savedLogin}!`, 'success');
+}
+
+// Новогодние украшения
+const snowContainer = document.querySelector('.snow');
+const confettiContainer = document.querySelector('.confetti');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const CONFETTI_COLORS = ['#ef4444', '#22c55e', '#facc15', '#3b82f6', '#ec4899'];
+
+const random = (min, max) => Math.random() * (max - min) + min;
+
+function createSnowflakes(count) {
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.style.left = `${random(0, 100)}%`;
+    flake.style.setProperty('--size', `${random(4, 10)}px`);
+    flake.style.setProperty('--opacity', random(0.4, 0.9).toFixed(2));
+    flake.style.setProperty('--duration', `${random(8, 16)}s`);
+    flake.style.setProperty('--delay', `-${random(0, 16)}s`);
+    flake.style.setProperty('--drift', `${random(-40, 40)}px`);
+    snowContainer.append(flake);
+  }
+}
+
+function launchConfetti(count = 80) {
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    piece.style.left = `${random(0, 100)}%`;
+    piece.style.setProperty('--color', CONFETTI_COLORS[Math.floor(random(0, CONFETTI_COLORS.length))]);
+    piece.style.setProperty('--duration', `${random(2, 4)}s`);
+    piece.style.setProperty('--delay', `${random(0, 0.6)}s`);
+    piece.style.setProperty('--drift', `${random(-120, 120)}px`);
+    piece.style.setProperty('--spin', `${random(360, 1080)}deg`);
+    piece.addEventListener('animationend', () => piece.remove());
+    confettiContainer.append(piece);
+  }
+}
+
+if (!reduceMotion) {
+  createSnowflakes(40);
 }
