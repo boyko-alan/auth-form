@@ -1,15 +1,15 @@
 /* Все цвета */
 :root {
-  --color-bg: #f5f7fb;      /* фон всей страницы */
-  --color-card: #ffffff;    /* фон карточки, шапки, подвала и кнопок соцсетей */
-  --color-text: #1f2937;    /* основной цвет текста: заголовки, подписи, поля */
-  --color-muted: #6b7280;   /* приглушённый серый: текст в подвале */
-  --color-border: #d1d5db;  /* рамки полей, кнопок соцсетей, линии шапки и подвала */
-  --color-accent: #4f46e5;  /* главный цвет: логотип, кнопка «Войти», галочка */
-  --color-error: #dc2626;   /* красный: сообщения об ошибках */
-  --color-accent-dark: #4338ca;  /* акцент потемнее: кнопка при наведении и нажатии */
-  --color-hover-bg: #eef2ff;     /* светлая подсветка кнопок соцсетей при наведении */
-  --color-snow: #bfd0ff;    /* светло-голубой: снежинки */
+  --color-bg: #f5f7fb; /* фон всей страницы */
+  --color-card: #ffffff; /* фон карточки, шапки, подвала и кнопок соцсетей */
+  --color-text: #1f2937; /* основной цвет текста: заголовки, подписи, поля */
+  --color-muted: #6b7280; /* приглушённый серый: текст в подвале */
+  --color-border: #d1d5db; /* рамки полей, кнопок соцсетей, линии шапки и подвала */
+  --color-accent: #4f46e5; /* главный цвет: логотип, кнопка «Войти», галочка */
+  --color-error: #dc2626; /* красный: сообщения об ошибках */
+  --color-accent-dark: #4338ca; /* акцент потемнее: кнопка при наведении и нажатии */
+  --color-hover-bg: #eef2ff; /* светлая подсветка кнопок соцсетей при наведении */
+  --color-snow: #bfd0ff; /* светло-голубой: снежинки */
 }
 
 /* Базовые стили */
@@ -22,7 +22,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
 }
@@ -124,8 +129,8 @@ label {
   font-weight: 500;
 }
 
-input[type="email"],
-input[type="password"] {
+input[type='email'],
+input[type='password'] {
   padding: 0.75rem;
   font: inherit;
   border: 1px solid var(--color-border);
@@ -138,7 +143,7 @@ input[type="password"] {
   gap: 0.5rem;
 }
 
-input[type="checkbox"] {
+input[type='checkbox'] {
   width: 1.1rem;
   height: 1.1rem;
   accent-color: var(--color-accent);
@@ -183,7 +188,7 @@ input:focus-visible {
 }
 
 /* Отмеченная галочка */
-input[type="checkbox"]:checked + label {
+input[type='checkbox']:checked + label {
   color: var(--color-accent);
   font-weight: 600;
 }
@@ -201,8 +206,8 @@ input.invalid {
 
 /* Transition: плавные изменения */
 .btn,
-input[type="email"],
-input[type="password"] {
+input[type='email'],
+input[type='password'] {
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -211,11 +216,22 @@ input[type="password"] {
 
 /* Keyframes: дрожание при ошибке */
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%      { transform: translateX(-6px); }
-  40%      { transform: translateX(6px); }
-  60%      { transform: translateX(-4px); }
-  80%      { transform: translateX(4px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
 }
 
 .shake {
@@ -259,9 +275,15 @@ input[type="password"] {
 }
 
 @keyframes snowfall {
-  0%   { transform: translate(0, 0); }
-  50%  { transform: translate(var(--drift), 55vh); }
-  100% { transform: translate(0, 110vh); }
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--drift), 55vh);
+  }
+  100% {
+    transform: translate(0, 110vh);
+  }
 }
 
 .confetti-piece {
@@ -274,8 +296,12 @@ input[type="password"] {
 }
 
 @keyframes confetti-fall {
-  from { transform: translate(0, 0) rotate(0deg); }
-  to   { transform: translate(var(--drift), 110vh) rotate(var(--spin)); }
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--drift), 110vh) rotate(var(--spin));
+  }
 }
 
 /* Медиазапросы */
