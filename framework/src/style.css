@@ -368,3 +368,16 @@ input[type='password'] {
     display: none;
   }
 }
+
+/* Шапка: логотип слева, имя пользователя справа */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import { loadLogin, saveLogin } from '../storage';
+import { useAuthStore } from '../store';
 import { validateEmail, validatePassword } from '../validation';
 import { Button } from './Button';
 import { Input } from './Input';
@@ -9,8 +10,10 @@ const CORRECT_LOGIN = 'user@example.com';
 const CORRECT_PASSWORD = 'password123';
 
 type Message = { text: string; type: 'error' | 'success' } | null;
+type LoginFormProps = { onSuccess?: () => void };
 
-export function LoginForm() {
+export function LoginForm({ onSuccess }: LoginFormProps) {
+  const signIn = useAuthStore((state) => state.signIn);
   const [saved] = useState(loadLogin);
   const [email, setEmail] = useState(saved?.login ?? '');
   const [password, setPassword] = useState('');
@@ -47,8 +50,10 @@ export function LoginForm() {
 
     // 3. Всё верно
     saveLogin(login, remember);
+    signIn(login);
     setMessage({ text: `Вход выполнен. Добро пожаловать, ${login}!`, type: 'success' });
     setPassword('');
+    onSuccess?.();
   };
 
   return (
