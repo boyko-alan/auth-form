@@ -347,7 +347,7 @@ input[type='password'] {
   color: #16a34a;
 }
 
-/* Контейнер React: растягивается на всю высоту, как раньше body */
+/* Контейнер React */
 #root {
   flex: 1;
   display: flex;

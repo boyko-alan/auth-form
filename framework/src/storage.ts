@@ -1,7 +1,8 @@
 const STORAGE_KEY = 'savedLogin';
 
-// Пароль не сохраняется никогда. Сохраняется только логин:
-// с галочкой «Сохранять сессию» в localStorage, без неё в sessionStorage.
+// Пароль не сохраняется никогда. Сохраняется только логин 
+// С галочкой «Сохранять сессию» в localStorage
+// Без неё в sessionStorage
 export function saveLogin(login: string, remember: boolean): void {
   localStorage.removeItem(STORAGE_KEY);
   sessionStorage.removeItem(STORAGE_KEY);
